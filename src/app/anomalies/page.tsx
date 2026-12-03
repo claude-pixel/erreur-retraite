@@ -1,11 +1,12 @@
 import { articles, formatDate } from "@/lib/articles";
 import { RubriqueLabel } from "@/components/editorial/RubriqueLabel";
 import { DossierCard } from "@/components/cards/DossierCard";
+import { GuidesPartenaires } from "@/components/cards/GuidesPartenaires";
 
 export const metadata = {
   title: "Anomalies — les erreurs les plus fréquentes sur les relevés de carrière",
   description:
-    "Panorama documenté des huit familles d'anomalies qui grèvent les pensions de retraite françaises. Analyses sourcées, chiffres officiels, procédures de correction.",
+    "Les erreurs les plus fréquentes des relevés de carrière, et pour chacune le guide détaillé de nos sites partenaires SmartRetraite et Compétence Retraite.",
 };
 
 export default function AnomaliesPage() {
@@ -20,13 +21,13 @@ export default function AnomaliesPage() {
           lineHeight: 1.1,
         }}
       >
-        Anomalies de pension : <em className="text-emerald">les huit familles</em>
+        Anomalies de pension : <em className="text-emerald">les erreurs les plus fréquentes</em>
       </h1>
       <p className="font-medium text-[1.2rem] text-ink-2 max-w-prose mb-12">
         Selon la Cour des comptes, une pension sur sept présente au moins une
-        erreur. Nous avons recensé huit familles d'anomalies, documentées et
-        sourcées, qui concentrent l'essentiel des cas rencontrés en audit de
-        relevé de carrière.
+        erreur. Les stages rémunérés sont traités ici ; les autres familles
+        d&apos;anomalies le sont en détail par nos deux sites partenaires,
+        SmartRetraite et Compétence Retraite.
       </p>
 
       <div className="grid md:grid-cols-2 gap-x-12">
@@ -42,6 +43,12 @@ export default function AnomaliesPage() {
           />
         ))}
       </div>
+
+      <GuidesPartenaires
+        rubrique="anomalies"
+        titre="Les autres anomalies, guide par guide"
+        intro="Chaque famille d'erreurs renvoie au guide qui la traite : comment la repérer sur votre relevé et comment la faire corriger."
+      />
     </div>
   );
 }

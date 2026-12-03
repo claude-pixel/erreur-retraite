@@ -1,25 +1,14 @@
 import Link from "next/link";
 import { RubriqueLabel } from "@/components/editorial/RubriqueLabel";
+import { GuidesPartenaires } from "@/components/cards/GuidesPartenaires";
 
 export const metadata = {
   title: "Guides pratiques — démarches et procédures retraite",
   description:
-    "Guides pas-à-pas pour corriger un relevé de carrière, connaître son âge de départ, utiliser les modèles de lettres types.",
+    "Simuler sa retraite, tout vérifier avant le départ, écrire à sa caisse avec nos modèles de lettres, et les guides partenaires sur le relevé de carrière.",
 };
 
 const guides = [
-  {
-    href: "/guides/corriger-erreur-releve-carriere",
-    titre: "Corriger une erreur sur son relevé de carrière",
-    desc: "Procédure complète : justificatifs, courrier à la bonne caisse, délais d'instruction, recours CRA et tribunal, avant comme après la liquidation.",
-    tag: "Démarches",
-  },
-  {
-    href: "/guides/lire-son-ris",
-    titre: "Comment lire et vérifier son relevé de carrière (RIS)",
-    desc: "Guide pas-à-pas en 6 étapes : téléchargement sur info-retraite.fr, repérage des anomalies, procédure de rectification.",
-    tag: "Méthode",
-  },
   {
     href: "/guides/simuler-retraite",
     titre: "Comment simuler sa retraite : outils, limites et pièges",
@@ -33,34 +22,10 @@ const guides = [
     tag: "Checklist",
   },
   {
-    href: "/guides/verifier-points-agirc-arrco",
-    titre: "Vérifier et recalculer ses points AGIRC-ARRCO",
-    desc: "Lire son relevé complémentaire, recalculer sa pension (point × 1,4386 €) et repérer les points manquants ou mal reportés depuis la fusion de 2019.",
-    tag: "Méthode",
-  },
-  {
-    href: "/guides/age-depart-retraite-2026",
-    titre: "Âge de départ en retraite 2026",
-    desc: "Tables complètes par année de naissance : régime général, fonctionnaires sédentaires et actifs, trimestres requis.",
-    tag: "Référence",
-  },
-  {
     href: "/guides/modele-lettre-caisse",
     titre: "4 modèles de courrier à votre caisse de retraite",
     desc: "Modèles personnalisables : rectification trimestres, demande de relevé militaire, saisine CRA, rectification AGIRC-ARRCO.",
     tag: "Téléchargeable",
-  },
-  {
-    href: "/guides/delais-correction-erreur",
-    titre: "Corriger une erreur de retraite : combien de temps faut-il vraiment ?",
-    desc: "Les délais réels, caisse par caisse : régularisation, saisine de la CRA sous 2 mois, recours — et pourquoi tout doit être terminé avant la demande de retraite.",
-    tag: "Démarches",
-  },
-  {
-    href: "/guides/retraite-carriere-mixte",
-    titre: "Carrière mixte salarié/TNS : éviter les trous entre régimes",
-    desc: "Chaque changement de statut est un point de fragilité du relevé : la méthode pour sécuriser les jonctions entre régimes.",
-    tag: "Méthode",
   },
 ];
 
@@ -79,9 +44,10 @@ export default function GuidesPage() {
         Démarches <em>pas-à-pas</em>
       </h1>
       <p className="font-medium text-[1.15rem] text-ink-2 max-w-[720px] mb-12 leading-[1.55]">
-        Checklists, méthodes et modèles de lettres : nos guides pratiques
-        accompagnent les démarches concrètes, de la lecture du Relevé
-        Individuel de Situation au dépôt du dossier de liquidation.
+        Checklists, simulations et modèles de lettres : nos guides pratiques
+        accompagnent les démarches concrètes jusqu&apos;au dépôt du dossier de
+        liquidation. La vérification et la correction du relevé de carrière
+        sont traitées par nos sites partenaires.
       </p>
 
       <div className="grid md:grid-cols-3 gap-5 mb-14">
@@ -105,6 +71,14 @@ export default function GuidesPage() {
             </span>
           </Link>
         ))}
+      </div>
+
+      <div className="mb-14">
+        <GuidesPartenaires
+          rubrique="guides"
+          titre="Relevé de carrière, âge de départ : les guides de nos partenaires"
+          intro="Vérifier son relevé, le faire corriger, connaître son âge de départ et les nouveautés de l'année : chaque sujet renvoie au guide qui le traite."
+        />
       </div>
 
       <div className="bg-bg-2 rounded-2xl p-7">

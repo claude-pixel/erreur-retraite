@@ -39,7 +39,6 @@ export function Footer() {
               <li><Link href="/a-propos" className="no-underline text-white/80 hover:text-sun">À propos</Link></li>
               <li><Link href="/contact" className="no-underline text-white/80 hover:text-sun">Contact</Link></li>
               <li><Link href="/faq" className="no-underline text-white/80 hover:text-sun">FAQ retraite</Link></li>
-              <li><Link href="/chiffres-cles-2026" className="no-underline text-white/80 hover:text-sun">Chiffres-clés 2026</Link></li>
               <li><Link href="/mentions-legales" className="no-underline text-white/80 hover:text-sun">Mentions légales</Link></li>
               <li><Link href="/confidentialite" className="no-underline text-white/80 hover:text-sun">Confidentialité</Link></li>
             </ul>

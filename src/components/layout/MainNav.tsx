@@ -6,7 +6,6 @@ const links = [
   { href: "/dossiers", label: "Dossiers" },
   { href: "/guides", label: "Guides pratiques" },
   { href: "/outils", label: "Simulateurs" },
-  { href: "/chiffres-cles-2026", label: "Chiffres-clés" },
   { href: "/faq", label: "FAQ" },
   { href: "/lexique", label: "Lexique" },
 ];
