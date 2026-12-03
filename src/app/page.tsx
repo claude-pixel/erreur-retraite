@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { articles } from "@/lib/articles";
+import { guidesPartenaires } from "@/lib/partenaires";
 import { AnomalieCard } from "@/components/cards/AnomalieCard";
 import { CTASmartRetraite } from "@/components/cta/CTASmartRetraite";
 import { PercentDownIcon, CoinsEuroIcon, MissingYearIcon } from "@/components/icons/ToolIcons";
 
-const hero = articles[0];
+// Décembre 2026 : les fiches anomalies redirigent vers les guides des sites
+// vendeurs (src/lib/partenaires.ts) ; l'accueil y renvoie directement.
+const HERO_HREF = "https://smartretraite.fr/guides/trimestres-manquants-comment-verifier";
+const familles = guidesPartenaires.filter((g) => g.num);
 
 export default function Home() {
   return (
@@ -36,20 +39,21 @@ export default function Home() {
                 Sujet de la semaine
               </span>
               <h2 className="relative text-[1.75rem] leading-[1.2] font-bold text-white mb-3.5">
-                <Link href={`/${hero.section}/${hero.slug}`} className="text-white no-underline hover:text-sun-light">
+                <Link href={HERO_HREF} className="text-white no-underline hover:text-sun-light">
                   Trimestres manquants : récupérez les années oubliées
                 </Link>
               </h2>
               <p className="relative text-white/90 text-[0.98rem] mb-6 leading-[1.55]">
                 Service militaire, chômage, intérim : l'anomalie la plus
                 fréquente coûte en moyenne 790 €/an aux assurés concernés.
-                On vous explique comment agir.
+                Le guide de notre partenaire SmartRetraite explique comment
+                les faire corriger.
               </p>
               <Link
-                href={`/${hero.section}/${hero.slug}`}
+                href={HERO_HREF}
                 className="relative inline-flex items-center gap-2.5 bg-sun text-ink no-underline px-6 py-3 rounded-pill font-bold text-[0.93rem] hover:bg-white transition-colors"
               >
-                Lire le dossier →
+                Lire le guide →
               </Link>
             </article>
 
@@ -57,13 +61,13 @@ export default function Home() {
             <article className="bg-bg-2 rounded-[20px] p-8 transition-transform hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(29,44,44,0.08)]">
               <div className="kicker-text mb-3.5">Conseil pratique</div>
               <h3 className="text-[1.2rem] text-ink leading-[1.25] font-bold mb-2.5">
-                Vérifiez votre relevé en 5 minutes
+                Vérifiez votre relevé ligne par ligne
               </h3>
               <p className="text-[0.9rem] text-ink-2 leading-[1.55] mb-4">
-                Comparez votre RIS à vos bulletins avec notre méthode
-                pas-à-pas. Repérez les lignes manquantes d'un coup d'œil.
+                Comparez votre RIS à vos bulletins avec la méthode pas à pas
+                de SmartRetraite, et repérez les erreurs à rechercher.
               </p>
-              <Link href="/guides" className="no-underline text-[0.88rem] font-semibold text-emerald inline-flex gap-1.5 group">
+              <Link href="https://smartretraite.fr/guides/erreurs-releve-carriere" className="no-underline text-[0.88rem] font-semibold text-emerald inline-flex gap-1.5 group">
                 Voir le guide <span className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
             </article>
@@ -117,22 +121,21 @@ export default function Home() {
             Les <em>huit familles d'erreurs</em> les plus fréquentes
           </h2>
           <p className="text-ink-2 mt-2.5 text-[1.02rem] max-w-[640px] mx-auto">
-            Chaque fiche est documentée, sourcée et accompagnée d'une
-            procédure concrète pour agir.
+            Chacune renvoie au guide détaillé de l&apos;un de nos deux sites
+            partenaires, SmartRetraite ou Compétence Retraite.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-4">
-          {articles.map((a) => (
+          {familles.map((g) => (
             <AnomalieCard
-              key={a.slug}
-              num={a.num ?? "01"}
-              slug={a.slug}
-              titre={a.titre.split(" : ")[0]}
-              desc={a.chapo.length > 120 ? a.chapo.slice(0, 120) + "…" : a.chapo}
-              impact={a.impact}
-              href={`/${a.section}/${a.slug}`}
-              tempsLecture={a.tempsLecture}
+              key={g.slug}
+              num={g.num ?? "01"}
+              slug={g.slug}
+              titre={g.titre}
+              desc={g.desc}
+              impact=""
+              href={g.href}
             />
           ))}
         </div>
@@ -154,12 +157,12 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 gap-4">
             {[
-              { q: "Comment obtenir mon relevé de carrière ?", sub: "Guide pas-à-pas info-retraite.fr · 3 min", href: "/guides" },
-              { q: "Puis-je racheter mes années d'études ?", sub: "Conditions, coûts, rentabilité · 5 min", href: "/anomalies/rachat-trimestres" },
+              { q: "Comment obtenir mon relevé de carrière ?", sub: "Le téléchargement sur info-retraite.fr, guide Compétence Retraite", href: "https://www.competence-retraite.fr/blog/telecharger-releve-carriere-info-retraite" },
+              { q: "Puis-je racheter mes années d'études ?", sub: "Simulateur gratuit : coût, fiscalité, gain de pension", href: "/outils/simulateur-rachat" },
               { q: "À quel âge puis-je partir au taux plein ?", sub: "Table 2026 par année de naissance · 2 min", href: "/lexique" },
-              { q: "Comment se calcule ma pension AGIRC-ARRCO ?", sub: "Mécanisme des points, valeur 2026 · 4 min", href: "/anomalies/points-agirc-arrco" },
-              { q: "Ma carrière à l'étranger sera-t-elle prise en compte ?", sub: "Règlement européen et conventions · 4 min", href: "/anomalies/carriere-etranger" },
-              { q: "Comment contester une erreur de ma caisse ?", sub: "Modèle de lettre + voies de recours · 5 min", href: "/guides" },
+              { q: "Comment se calcule ma pension AGIRC-ARRCO ?", sub: "Estimateur gratuit : vos points convertis en pension", href: "/outils/estimateur-points-agirc-arrco" },
+              { q: "Ma carrière à l'étranger sera-t-elle prise en compte ?", sub: "Conventions et totalisation européenne, guide SmartRetraite", href: "https://smartretraite.fr/guides/carriere-etranger-retraite-droits-france" },
+              { q: "Comment contester une erreur de ma caisse ?", sub: "Modèle de lettre + voies de recours · 5 min", href: "/guides/modele-lettre-caisse" },
             ].map((item) => (
               <Link
                 key={item.q}

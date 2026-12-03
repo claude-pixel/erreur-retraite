@@ -1,11 +1,12 @@
 import { articles, formatDate } from "@/lib/articles";
 import { RubriqueLabel } from "@/components/editorial/RubriqueLabel";
 import { DossierCard } from "@/components/cards/DossierCard";
+import { GuidesPartenaires } from "@/components/cards/GuidesPartenaires";
 
 export const metadata = {
   title: "Dossiers — articles de fond sur la retraite",
   description:
-    "Dossiers documentés et enquêtes approfondies sur les droits à la retraite, les régimes et les réformes en cours.",
+    "Réversion, cumul emploi-retraite, réforme, droits propres à chaque régime : le panorama des régimes de retraite et les dossiers de nos sites partenaires.",
 };
 
 export default function DossiersPage() {
@@ -20,9 +21,10 @@ export default function DossiersPage() {
         Dossiers de <em className="text-emerald">fond</em>
       </h1>
       <p className="font-medium text-[1.2rem] text-ink-2 max-w-prose mb-12">
-        Analyses approfondies, enquêtes documentées et décryptages des grandes
-        questions du système de retraite français : réversion, cumul
-        emploi-retraite, réformes en cours et droits spécifiques par régime.
+        Les grandes questions du système de retraite français : réversion,
+        cumul emploi-retraite, réformes en cours, droits propres à chaque
+        régime. Le panorama des régimes est publié ici, les autres dossiers
+        par nos sites partenaires.
       </p>
 
       <div className="grid md:grid-cols-2 gap-x-12">
@@ -38,6 +40,12 @@ export default function DossiersPage() {
           />
         ))}
       </div>
+
+      <GuidesPartenaires
+        rubrique="dossiers"
+        titre="Les dossiers de nos sites partenaires"
+        intro="Réversion, cumul, carrière longue, régimes des indépendants, des libéraux et des fonctionnaires : chaque sujet renvoie au guide qui le traite."
+      />
     </div>
   );
 }
